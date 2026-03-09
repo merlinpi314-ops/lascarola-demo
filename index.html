@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Scarola | Authentic Italian • River West Chicago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET + BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: #1a1a1a;
+      background: #0d0d0d;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       CONTAINER SYSTEM
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 60px);
+    }
+    .container--narrow {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 60px);
+    }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .section-label {
+      display: block;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-heading {
+      display: block;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .section-subheading {
+      display: block;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 18px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #e8c98a;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #e8c98a; }
+    .nav-cta {
+      background: #c0392b;
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      white-space: nowrap;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #a93226 !important; color: #fff !important; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.75) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80&auto=format') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 201, 138, 0.15);
+      border: 1px solid rgba(232, 201, 138, 0.4);
+      color: #e8c98a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: #e8c98a;
+    }
+    .hero-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .hero-address {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 44px;
+      letter-spacing: 0.08em;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: #c0392b;
+      color: #fff;
+      border-color: #c0392b;
+    }
+    .btn-primary:hover { background: #a93226; border-color: #a93226; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: #e8c98a; color: #e8c98a; }
+    .hero-scroll-hint {
+      margin-top: 60px;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       LEGACY STRIP
+    ============================================================ */
+    .legacy-strip {
+      background: #e8c98a;
+      padding: 20px 0;
+    }
+    .legacy-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 5vw, 64px);
+      flex-wrap: wrap;
+    }
+    .legacy-stat {
+      text-align: center;
+    }
+    .legacy-stat-number {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1;
+    }
+    .legacy-stat-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: 4px;
+    }
+    .legacy-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(0,0,0,0.2);
+    }
+    @media (max-width: 500px) { .legacy-divider { display: none; } }
+
+    /* ============================================================
+       STORY SECTION
+    ============================================================ */
+    .story-section {
+      background: #fff;
+      padding: clamp(60px, 8vw, 100px) 0;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .story-image-wrap {
+      position: relative;
+    }
+    .story-image-wrap img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .story-image-caption {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      background: #c0392b;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      padding: 14px 20px;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .story-content { padding-left: 10px; }
+    .story-content .section-label { text-align: left; color: #c0392b; }
+    .story-content .section-heading { text-align: left; color: #1a1a1a; }
+    .story-body {
+      margin-top: 24px;
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.8;
+    }
+    .story-body p + p { margin-top: 16px; }
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-image-caption { right: 0; }
+      .story-content .section-label, .story-content .section-heading { text-align: center; }
+      .story-body { text-align: center; }
+    }
+
+    /* ============================================================
+       MENU SECTION
+    ============================================================ */
+    .menu-section {
+      background: #0d0d0d;
+      padding: clamp(60px, 8vw, 100px) 0;
+    }
+    .menu-section .section-label { color: #e8c98a; }
+    .menu-section .section-heading { color: #fff; }
+    .menu-section .section-subheading { color: rgba(255,255,255,0.55); max-width: 540px; margin: 16px auto 0; }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+    .menu-tab {
+      padding: 9px 22px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: #e8c98a;
+      border-color: #e8c98a;
+      color: #1a1a1a;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+    .menu-item {
+      background: #161616;
+      padding: 28px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+    .menu-item:hover { background: #1e1e1e; }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .menu-item-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+    .menu-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e8c98a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .menu-footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .menu-footer a {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.88rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .menu-footer a:hover { color: #e8c98a; border-color: #e8c98a; }
+
+    /* ============================================================
+       RESERVATIONS
+    ============================================================ */
+    .reservations-section {
+      background: #f9f6f0;
+      padding: clamp(60px, 8vw, 100px) 0;
+    }
+    .reservations-section .section-label { color: #c0392b; }
+    .reservations-section .section-heading { color: #1a1a1a; }
+    .reservations-section .section-subheading { color: #666; max-width: 520px; margin: 16px auto 0; }
+    .reservation-form {
+      background: #fff;
+      border-radius: 8px;
+      padding: clamp(32px, 5vw, 52px);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+      margin-top: 48px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      background: #fff;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #c0392b;
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-full { grid-column: 1 / -1; }
+    .form-submit-row {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .btn-form-submit {
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      padding: 16px 48px;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-form-submit:hover { background: #a93226; }
+    .form-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #999;
+    }
+    @media (max-width: 580px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       REVIEWS
+    ============================================================ */
+    .reviews-section {
+      background: #fff;
+      padding: clamp(60px, 8vw, 100px) 0;
+    }
+    .reviews-section .section-label { color: #c0392b; }
+    .reviews-section .section-heading { color: #1a1a1a; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .review-card {
+      background: #f9f6f0;
+      border-radius: 8px;
+      padding: 28px 28px 24px;
+    }
+    .review-stars {
+      color: #e8c98a;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+    .review-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .review-author {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #888;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       HOURS + LOCATION
+    ============================================================ */
+    .info-section {
+      background: #1a1a1a;
+      padding: clamp(60px, 8vw, 100px) 0;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+    }
+    .info-block .section-label { text-align: left; color: #e8c98a; }
+    .info-block .section-heading { text-align: left; color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .hours-list {
+      margin-top: 28px;
+      list-style: none;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .hours-list li span:last-child { color: #e8c98a; font-weight: 500; }
+    .hours-highlight {
+      margin-top: 24px;
+      background: rgba(232,201,138,0.1);
+      border: 1px solid rgba(232,201,138,0.25);
+      border-radius: 6px;
+      padding: 16px 20px;
+      color: #e8c98a;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .address-block {
+      margin-top: 28px;
+    }
+    .address-line {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .address-line strong { color: #fff; display: block; }
+    .map-placeholder {
+      background: #2a2a2a;
+      border-radius: 6px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-top: 8px;
+    }
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .info-block .section-label, .info-block .section-heading { text-align: center; }
+      .hours-list li, .address-line { text-align: center; }
+      .hours-list li { flex-direction: column; gap: 4px; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #0d0d0d;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #e8c98a;
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-phone {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-phone:hover { color: #e8c98a; }
+
+    /* ============================================================
+       DEMO BANNER
+    ============================================================ */
+    .demo-banner {
+      background: #c0392b;
+      color: #fff;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 200;
+    }
+    .demo-banner a { color: #ffe0dc; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- DEMO BANNER -->
+  <div class="demo-banner">
+    ✦ This is a free demo — built for La Scarola by Philip Wachowski ✦
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">La Scarola</a>
+        <ul class="nav-links">
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#reservations" class="nav-cta">Reserve a Table</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">River West, Chicago · Since 1999</div>
+      <h1 class="hero-headline">Chicago's Table<br><em>for 25 Years</em></h1>
+      <p class="hero-tagline">Old-world Italian. New-world warmth.</p>
+      <p class="hero-address">📍 721 W Grand Ave, Chicago, IL · (312) 243-1740</p>
+      <div class="hero-actions">
+        <a href="#reservations" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">View Menu</a>
+      </div>
+      <p class="hero-scroll-hint">↓ Explore</p>
+    </div>
+  </section>
+
+  <!-- LEGACY STRIP -->
+  <div class="legacy-strip">
+    <div class="container">
+      <div class="legacy-strip-inner">
+        <div class="legacy-stat">
+          <span class="legacy-stat-number">25+</span>
+          <span class="legacy-stat-label">Years in Business</span>
+        </div>
+        <div class="legacy-divider"></div>
+        <div class="legacy-stat">
+          <span class="legacy-stat-number">4.7★</span>
+          <span class="legacy-stat-label">Google Rating</span>
+        </div>
+        <div class="legacy-divider"></div>
+        <div class="legacy-stat">
+          <span class="legacy-stat-number">1,000+</span>
+          <span class="legacy-stat-label">5-Star Reviews</span>
+        </div>
+        <div class="legacy-divider"></div>
+        <div class="legacy-stat">
+          <span class="legacy-stat-number">River West</span>
+          <span class="legacy-stat-label">Chicago Institution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story-section" id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format"
+            alt="La Scarola restaurant interior"
+            loading="lazy"
+          />
+          <div class="story-image-caption">Since 1999</div>
+        </div>
+        <div class="story-content">
+          <span class="section-label" style="color:#c0392b;">Our Story</span>
+          <span class="section-heading" style="font-size:clamp(1.8rem,3.5vw,2.6rem);">A Chicago Table<br>Built to Last</span>
+          <div class="story-body">
+            <p>Before River West was River West, La Scarola was feeding Chicago. Since 1999, we've been the kind of place where birthdays get remembered, regulars get their table, and the pasta fagioli is — without debate — the best in the city.</p>
+            <p>We don't chase trends. We don't need to. Our menu is rooted in the dishes that have made Italians feed people they love for generations: hand-crafted pastas, fresh seafood, slow-cooked sauces, and wine that belongs on the table, not behind a velvet rope.</p>
+            <p>Come in for one dinner. Come back for the rest of your life. That's the La Scarola way.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <span class="section-label" style="color:#e8c98a;">What We're Cooking</span>
+      <span class="section-heading" style="color:#fff;">Menu Highlights</span>
+      <span class="section-subheading" style="color:rgba(255,255,255,0.5);">Honest ingredients. Recipes that haven't changed because they don't need to.</span>
+
+      <div class="menu-tabs">
+        <button class="menu-tab active">Starters</button>
+        <button class="menu-tab">Pasta</button>
+        <button class="menu-tab">Mains</button>
+        <button class="menu-tab">Specials</button>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pasta Fagioli</div>
+            <div class="menu-item-desc">Cannellini beans, pasta, cheese, basil &amp; white wine. The one they come back for.</div>
+          </div>
+          <div class="menu-item-price">$9.95</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grilled Calamari</div>
+            <div class="menu-item-desc">Seasoned batter, pan-fried golden. Clean, simple, addictive.</div>
+          </div>
+          <div class="menu-item-price">$15.95</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Sautéed Scarole</div>
+            <div class="menu-item-desc">Wilted escarole with garlic, white wine, and olive oil. The dish we named ourselves after.</div>
+          </div>
+          <div class="menu-item-price">$12.95</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Penne alla Vodka</div>
+            <div class="menu-item-desc">Shrimp, mushrooms, asparagus &amp; arugula in creamy vodka sauce.</div>
+          </div>
+          <div class="menu-item-price">$27.95</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">White Fish</div>
+            <div class="menu-item-desc">Broiled with lemon, garlic wine, set over sundried tomatoes &amp; spinach.</div>
+          </div>
+          <div class="menu-item-price">$26.95</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Veal Chop alla Armani</div>
+            <div class="menu-item-desc">Grilled veal chop over risotto, roasted tomatoes, fresh mozzarella.</div>
+          </div>
+          <div class="menu-item-price">$46.95</div>
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <a href="#">View Full Menu →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATIONS -->
+  <section class="reservations-section" id="reservations">
+    <div class="container">
+      <span class="section-label" style="color:#c0392b;">Book Your Table</span>
+      <span class="section-heading">Reserve Online</span>
+      <span class="section-subheading">No more waiting on hold. Pick your night, pick your table, and we'll see you then.</span>
+
+      <div class="reservation-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Maria" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Rossi" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="(312) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="maria@example.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select>
+              <option>5:00 PM</option>
+              <option>5:30 PM</option>
+              <option>6:00 PM</option>
+              <option selected>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Party Size</label>
+            <select>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option selected>3–4 Guests</option>
+              <option>5–6 Guests</option>
+              <option>7+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select>
+              <option>No Special Occasion</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Date Night</option>
+              <option>Business Dinner</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full">
+            <label>Special Requests</label>
+            <textarea placeholder="Allergies, seating preferences, anything else…"></textarea>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <button class="btn-form-submit">Confirm Reservation</button>
+        </div>
+        <p class="form-note">We'll confirm via email within 1 hour. Questions? Call <a href="tel:3122431740" style="color:#c0392b;">(312) 243-1740</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="container">
+      <span class="section-label" style="color:#c0392b;">What People Say</span>
+      <span class="section-heading">25 Years of Happy Tables</span>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The pasta fagioli alone is worth the trip. We've been coming for 12 years and it never changes — which is exactly the point."</p>
+          <div class="review-author">— Tony M., Chicago IL</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Our anniversary dinner. They remembered our names from last year. That's the kind of place this is. Pure Chicago."</p>
+          <div class="review-author">— Sandra &amp; Joe R., Lincoln Park</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Wednesday happy hour is legendary. Half-price bottles of wine and the best calamari in the city. We bring everyone here."</p>
+          <div class="review-author">— Kevin D., Wicker Park</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS + LOCATION -->
+  <section class="info-section" id="hours">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-block">
+          <span class="section-label" style="color:#e8c98a;">Hours</span>
+          <span class="section-heading" style="color:#fff;font-size:clamp(1.5rem,3vw,2.2rem);">When We're Open</span>
+          <ul class="hours-list">
+            <li><span>Monday – Thursday</span><span>5:00 PM – 10:00 PM</span></li>
+            <li><span>Friday</span><span>5:00 PM – 11:00 PM</span></li>
+            <li><span>Saturday</span><span>4:30 PM – 11:00 PM</span></li>
+            <li><span>Sunday</span><span>4:00 PM – 9:30 PM</span></li>
+          </ul>
+          <div class="hours-highlight">🍷 Wednesday Happy Hour: Half-price bottles of wine + $9 lunch specials</div>
+        </div>
+        <div class="info-block">
+          <span class="section-label" style="color:#e8c98a;">Location</span>
+          <span class="section-heading" style="color:#fff;font-size:clamp(1.5rem,3vw,2.2rem);">Find Us</span>
+          <div class="address-block">
+            <div class="address-line">
+              <strong>La Scarola Italian Restaurant</strong>
+              721 W Grand Ave<br>Chicago, IL 60654<br><br>
+              <a href="tel:3122431740" style="color:#e8c98a;text-decoration:none;">(312) 243-1740</a>
+            </div>
+            <div class="map-placeholder">[ Interactive Map ]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">La Scarola</div>
+        <p class="footer-copy">© 2026 La Scarola · 721 W Grand Ave, Chicago IL · Demo by Philip Wachowski</p>
+        <a href="tel:3122431740" class="footer-phone">(312) 243-1740</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
